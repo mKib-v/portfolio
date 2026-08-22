@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore — интернет-магазин электроники</title>
+<style>
+  :root{--indigo:#4a3f8f;--accent:#ff6b6b;--light:#f7f7fb;--dark:#232338}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);line-height:1.6}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);z-index:10}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-size:1.4rem;font-weight:800;color:var(--indigo)}
+  .logo span{color:var(--accent)}
+  .cart-btn{position:relative;background:var(--indigo);color:#fff;border:none;padding:10px 18px;border-radius:24px;cursor:pointer;font-size:1rem;transition:.3s}
+  .cart-btn:hover{filter:brightness(1.1)}
+  .cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;display:none}
+
+  .hero{background:linear-gradient(135deg,var(--indigo),#6a5acd);color:#fff;padding:60px 0;text-align:center}
+  .hero h1{font-size:2.2rem;margin-bottom:10px}
+
+  .filters{display:flex;gap:12px;justify-content:center;margin:30px 0;flex-wrap:wrap}
+  .f-btn{background:#fff;border:2px solid #e2e2f0;padding:8px 20px;border-radius:24px;cursor:pointer;font-size:.95rem;transition:.3s}
+  .f-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+  .f-btn.active{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;padding-bottom:70px}
+  .product{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:.3s;border:1px solid #eee}
+  .product:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+  .product .ph{height:160px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+  .product .info{padding:18px;display:flex;flex-direction:column;flex:1}
+  .product .cat{font-size:.8rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .product h3{font-size:1.05rem;margin-bottom:8px}
+  .product .desc{font-size:.88rem;color:#777;margin-bottom:12px;flex:1}
+  .product .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-weight:800;font-size:1.2rem;color:var(--indigo)}
+  .add{background:var(--indigo);color:#fff;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;transition:.3s}
+  .add:hover{background:var(--accent)}
+
+  /* CART */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;justify-content:flex-end}
+  .cart-overlay.open{display:flex}
+  .cart-panel{width:100%;max-width:420px;background:#fff;height:100%;padding:28px;overflow-y:auto;transform:translateX(100%);transition:.3s}
+  .cart-overlay.open .cart-panel{transform:none}
+  .cart-panel h2{margin-bottom:20px;color:var(--indigo)}
+  .cart-item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee}
+  .cart-item .name{flex:1;padding-right:10px}
+  .cart-item .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:26px;height:26px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer}
+  .cart-item .line-price{font-weight:700;color:var(--indigo);min-width:70px;text-align:right}
+  .cart-total{border-top:2px solid var(--indigo);margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800}
+  .close{position:absolute;top:16px;right:20px;border:none;background:none;font-size:1.6rem;cursor:pointer;color:#999}
+  .checkout{width:100%;margin-top:20px;padding:15px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.3s}
+  .checkout:hover{filter:brightness(1.1)}
+  .empty{text-align:center;color:#999;padding:40px 0}
+
+  footer{background:var(--dark);color:#999;text-align:center;padding:22px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Tech<span>Store</span></div>
+    <button class="cart-btn" onclick="openCart()">🛒 Корзина <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Магазин электроники</h1>
+    <p>Телефоны, наушники, гаджеты — с бесплатной доставкой</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="filters">
+    <button class="f-btn active" data-cat="all" onclick="filterCat('all',this)">Все</button>
+    <button class="f-btn" data-cat="phones" onclick="filterCat('phones',this)">Телефоны</button>
+    <button class="f-btn" data-cat="audio" onclick="filterCat('audio',this)">Аудио</button>
+    <button class="f-btn" data-cat="access" onclick="filterCat('access',this)">Аксессуары</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-panel">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>🛒 Ваша корзина</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Итого:</span><span id="total">0 ₽</span>
+    </div>
+    <button class="checkout" onclick="checkout()">Оформить заказ</button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">© 2026 TechStore · Демо-магазин</div>
+</footer>
+
+<script>
+  // Данные товаров
+  const products = [
+    {id:1, name:'Смартфон Neo X', cat:'phones', price:24990, desc:'6.5", 128 ГБ, камера 50 МП', icon:'📱'},
+    {id:2, name:'Смартфон Aero Pro', cat:'phones', price:39990, desc:'Флагман, 256 ГБ, AMOLED', icon:'📲'},
+    {id:3, name:'Наушники Beats', cat:'audio', price:8990, desc:'Беспроводные, шумоподавление', icon:'🎧'},
+    {id:4, name:'Колонка Sound', cat:'audio', price:5490, desc:'Портативная, 20 часов работы', icon:'🔊'},
+    {id:5, name:'Смарт-часы Fit', cat:'access', price:11990, desc:'Пульс, шаги, уведомления', icon:'⌚'},
+    {id:6, name:'Пауэрбанк 20000', cat:'access', price:2490, desc:'Быстрая зарядка, 2 порта', icon:'🔋'},
+  ];
+
+  // Рендер товаров
+  const container = document.getElementById('products');
+  function renderProducts(list){
+    container.innerHTML = list.map(p => `
+      <div class="product">
+        <div class="ph">${p.icon}</div>
+        <div class="info">
+          <div class="cat">${p.cat}</div>
+          <h3>${p.name}</h3>
+          <div class="desc">${p.desc}</div>
+          <div class="row">
+            <span class="price">${p.price.toLocaleString('ru-RU')} ₽</span>
+            <button class="add" onclick="addToCart(${p.id})">В корзину</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderProducts(products);
+
+  // Фильтры
+  function filterCat(cat, btn){
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat === 'all' ? products : products.filter(p => p.cat === cat));
+  }
+
+  // Корзина
+  let cart = {};
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    updateCart();
+  }
+  function updateCart(){
+    let count = 0, total = 0;
+    for(let id in cart){ count += cart[id]; total += products.find(p=>p.id==id).price * cart[id]; }
+    const badge = document.getElementById('cartCount');
+    if(count > 0){ badge.style.display='flex'; badge.textContent = count; } else { badge.style.display='none'; }
+    document.getElementById('total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+    // список товаров
+    const items = document.getElementById('cartItems');
+    if(count === 0){ items.innerHTML = '<div class="empty">Корзина пуста</div>'; return; }
+    items.innerHTML = Object.keys(cart).map(id => {
+      const p = products.find(x => x.id == id);
+      return `<div class="cart-item">
+        <span class="name">${p.icon} ${p.name}</span>
+        <span class="qty">
+          <button onclick="changeQty(${id},-1)">−</button> ${cart[id]}
+          <button onclick="changeQty(${id},1)">+</button>
+        </span>
+        <span class="line-price">${(p.price*cart[id]).toLocaleString('ru-RU')} ₽</span>
+      </div>`;
+    }).join('');
+  }
+  function changeQty(id, delta){
+    cart[id] += delta;
+    if(cart[id] <= 0) delete cart[id];
+    updateCart();
+  }
+  function openCart(){ document.getElementById('cartOverlay').classList.add('open'); updateCart(); }
+  function closeCart(){ document.getElementById('cartOverlay').classList.remove('open'); }
+  function checkout(){ alert('Заказ оформлен! Спасибо за покупку 🎉'); cart = {}; updateCart(); closeCart(); }
+  document.getElementById('cartOverlay').addEventListener('click', e => { if(e.target.id === 'cartOverlay') closeCart(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Coffee — лендинг кафе</title>
+<style>
+  :root{
+    --brown:#4a2c17;
+    --accent:#e0a458;
+    --cream:#faf6ef;
+    --dark:#2a1a0e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:#fff;line-height:1.6}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;background:rgba(42,26,14,.95);z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{color:#fff;font-size:1.4rem;font-weight:700;letter-spacing:1px}
+  .logo span{color:var(--accent)}
+  nav ul{list-style:none;display:flex;gap:28px}
+  nav a{color:#e8dccb;text-decoration:none;font-size:.95rem;transition:.3s}
+  nav a:hover{color:var(--accent)}
+  .nav-btn{background:var(--accent);color:var(--dark)!important;padding:8px 18px;border-radius:20px;font-weight:600}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#4a2c17,#7a4a26);color:#fff;padding:160px 0 90px;text-align:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:18px;line-height:1.15}
+  .hero p{max-width:620px;margin:0 auto 30px;font-size:1.15rem;color:#e8dccb}
+  .btn{display:inline-block;background:var(--accent);color:var(--dark);padding:14px 34px;border-radius:30px;font-weight:700;text-decoration:none;transition:.3s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid var(--accent)}
+
+  /* FEATURES */
+  section{padding:70px 0}
+  .sec-title{text-align:center;font-size:2rem;margin-bottom:12px}
+  .sec-sub{text-align:center;color:#777;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .card{background:var(--cream);border-radius:14px;padding:28px;transition:.3s;border:1px solid #eee}
+  .card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.08)}
+  .icon{font-size:2.4rem;margin-bottom:12px}
+  .card h3{margin-bottom:8px;color:var(--brown)}
+
+  /* PRICING */
+  .pricing{background:var(--cream)}
+  .plan{background:#fff;border-radius:14px;padding:30px;text-align:center;border:2px solid #eee;transition:.3s}
+  .plan.popular{border-color:var(--accent);transform:scale(1.03);box-shadow:0 12px 30px rgba(224,164,88,.25)}
+  .plan h3{color:var(--brown);margin-bottom:8px}
+  .price{font-size:2.4rem;font-weight:800;color:var(--brown)}
+  .price small{font-size:1rem;font-weight:400;color:#999}
+  .plan ul{list-style:none;margin:20px 0;color:#555}
+  .plan li{padding:6px 0;border-bottom:1px dashed #eee}
+  .plan li:last-child{border:none}
+
+  /* TESTIMONIALS */
+  .testi{background:#fff;text-align:center}
+  .quote{font-size:1.15rem;font-style:italic;max-width:700px;margin:0 auto 16px;color:#555}
+  .author{color:var(--brown);font-weight:600}
+
+  /* CONTACT */
+  .contact{background:var(--dark);color:#fff}
+  .contact .sec-sub{color:#aaa}
+  form{max-width:520px;margin:0 auto}
+  input,textarea{width:100%;padding:14px;margin-bottom:16px;border:none;border-radius:8px;background:#3a2a1a;color:#fff;font-size:1rem}
+  input::placeholder,textarea::placeholder{color:#999}
+  textarea{min-height:120px;resize:vertical}
+  .submit{width:100%;padding:16px;border:none;border-radius:8px;background:var(--accent);color:var(--dark);font-size:1.05rem;font-weight:700;cursor:pointer;transition:.3s}
+  .submit:hover{filter:brightness(1.1)}
+
+  footer{background:#1c1108;color:#999;text-align:center;padding:24px;font-size:.9rem}
+
+  /* ANIMATION */
+  .fade{opacity:0;transform:translateY(20px);transition:.6s}
+  .fade.show{opacity:1;transform:none}
+
+  /* MESSAGE */
+  #msg{display:none;margin-top:12px;padding:12px;border-radius:8px;background:#2d5a2d;color:#cdeccd;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">Fresh<span>Coffee</span></div>
+    <ul>
+      <li><a href="#features">Почему мы</a></li>
+      <li><a href="#pricing">Меню</a></li>
+      <li><a href="#testimonials">Отзывы</a></li>
+      <li><a href="#contact" class="nav-btn">Заказать</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Кофе, который начинает<br>ваш день правильно</h1>
+    <p>Свежая обжарка, отборные зёрна и уютная атмосфера. Приходите — попробуйте лучший кофе в городе.</p>
+    <a href="#contact" class="btn">Сделать заказ</a>
+    <a href="#features" class="btn btn-outline" style="margin-left:10px">Узнать больше</a>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2 class="sec-title">Почему выбирают нас</h2>
+    <p class="sec-sub">Мы делаем кофе с любовью уже 7 лет</p>
+    <div class="grid">
+      <div class="card fade"><div class="icon">☕</div><h3>Свежая обжарка</h3><p>Зерно обжаривается каждую неделю и поступает к нам напрямую с плантаций.</p></div>
+      <div class="card fade"><div class="icon">🌱</div><h3>Натуральные продукты</h3><p>Молоко, сиропы и десерты — только натуральные, без консервантов.</p></div>
+      <div class="card fade"><div class="icon">🏠</div><h3>Уютная атмосфера</h3><p>Мягкий свет, тихая музыка и место, где приятно работать и встречаться.</p></div>
+      <div class="card fade"><div class="icon">🚚</div><h3>Быстрая доставка</h3><p>Привезём горячий кофе за 30 минут по всему городу.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <h2 class="sec-title">Наше меню</h2>
+    <p class="sec-sub">Выберите свой идеальный напиток</p>
+    <div class="grid">
+      <div class="plan fade">
+        <h3>Капучино</h3>
+        <div class="price">180 <small>₽</small></div>
+        <ul>
+          <li>Эспрессо + молочная пена</li>
+          <li>3 размера</li>
+          <li>Корица в подарок</li>
+        </ul>
+        <a href="#contact" class="btn">Заказать</a>
+      </div>
+      <div class="plan popular fade">
+        <h3>Латте</h3>
+        <div class="price">210 <small>₽</small></div>
+        <ul>
+          <li>Мягкий и молочный вкус</li>
+          <li>Сироп на выбор</li>
+          <li>Любимец гостей</li>
+        </ul>
+        <a href="#contact" class="btn">Заказать</a>
+      </div>
+      <div class="plan fade">
+        <h3>Флэт уайт</h3>
+        <div class="price">240 <small>₽</small></div>
+        <ul>
+          <li>Двойной эспрессо</li>
+          <li>Насыщенный вкус</li>
+          <li>Для настоящих ценителей</li>
+        </ul>
+        <a href="#contact" class="btn">Заказать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testi">
+  <div class="container">
+    <h2 class="sec-title">Что говорят гости</h2>
+    <p class="sec-sub">Более 5000 довольных клиентов</p>
+    <p class="quote">«Лучший кофе в городе! Прихожу сюда каждое утро перед работой. Атмосфера невероятная».</p>
+    <div class="author">Анна, постоянная гостья</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="sec-title">Сделайте заказ</h2>
+    <p class="sec-sub">Оставьте заявку — перезвоним в течение 15 минут</p>
+    <form id="form">
+      <input type="text" id="name" placeholder="Ваше имя" required>
+      <input type="tel" id="phone" placeholder="Телефон" required>
+      <input type="email" id="email" placeholder="Email (необязательно)">
+      <textarea id="comment" placeholder="Ваш заказ или вопрос..."></textarea>
+      <button type="submit" class="submit">Отправить заявку</button>
+      <div id="msg">✅ Заявка отправлена! Мы свяжемся с вами скоро.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 FreshCoffee · ул. Примерная, 10 · +7 (900) 000-00-00</div>
+</footer>
+
+<script>
+  // Плавное появление блоков при скролле
+  const faders = document.querySelectorAll('.fade');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+  }, {threshold:0.15});
+  faders.forEach(f => obs.observe(f));
+
+  // Обработка формы (демо — не отправляет реально)
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('msg').style.display='block';
+    e.target.reset();
+  });
+
+  // Плавный скролл по якорям
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>

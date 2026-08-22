@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастер Сергей — ремонт квартир</title>
+<style>
+  :root{--blue:#1f3a5f;--accent:#2ecc71;--light:#f5f7fa;--dark:#223;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:#333;line-height:1.6}
+  .container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--blue);color:#fff;padding:60px 0 50px}
+  .head-inner{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .avatar{width:110px;height:110px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  header h1{font-size:2.2rem;margin-bottom:6px}
+  header .role{color:#a9c6ea;font-size:1.1rem;margin-bottom:14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px;font-size:.85rem}
+
+  section{padding:55px 0}
+  .sec-title{font-size:1.7rem;margin-bottom:24px;color:var(--blue)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .serv{background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.07);transition:.3s;border:1px solid #eee}
+  .serv:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+  .serv .ic{font-size:2rem;margin-bottom:10px}
+  .serv h3{margin-bottom:6px}
+  .serv .price{color:var(--accent);font-weight:700}
+
+  .portfolio{background:var(--light)}
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .work{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .work .ph{height:150px;background:linear-gradient(135deg,#5b8cc7,#1f3a5f);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5rem}
+  .work .info{padding:16px}
+  .work h4{margin-bottom:6px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;counter-reset:step}
+  .step{background:#fff;border-radius:12px;padding:24px;border-top:4px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .step .num{font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:8px}
+  .step h4{margin-bottom:6px}
+
+  .contact{background:var(--blue);color:#fff;text-align:center}
+  .contact .sec-title{color:#fff}
+  .contact .phone{font-size:2rem;font-weight:700;color:var(--accent);text-decoration:none;display:block;margin-bottom:10px}
+  .contact .sub{color:#a9c6ea;margin-bottom:24px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 34px;border-radius:30px;font-weight:700;text-decoration:none;transition:.3s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .socials{margin-top:24px;font-size:1.6rem;letter-spacing:12px}
+
+  footer{background:var(--dark);color:#999;text-align:center;padding:22px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container head-inner">
+    <div class="avatar">👨‍🔧</div>
+    <div>
+      <h1>Сергей Смирнов</h1>
+      <div class="role">Мастер по ремонту квартир и домов</div>
+      <div class="tags">
+        <span class="tag">Под ключ</span>
+        <span class="tag">Без предоплаты</span>
+        <span class="tag">Гарантия 2 года</span>
+        <span class="tag">Договор</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">Мои услуги</h2>
+    <div class="grid">
+      <div class="serv"><div class="ic">🛠</div><h3>Косметический ремонт</h3><p>Освежение квартиры: обои, краска, пол. Быстро и аккуратно.</p><div class="price">от 1500 ₽/м²</div></div>
+      <div class="serv"><div class="ic">🏠</div><h3>Капитальный ремонт</h3><p>Полный цикл: стяжка, электрика, сантехника, отделка.</p><div class="price">от 3500 ₽/м²</div></div>
+      <div class="serv"><div class="ic">🚿</div><h3>Ремонт ванной</h3><p>Санузел под ключ с плиткой и сантехникой.</p><div class="price">от 4000 ₽/м²</div></div>
+      <div class="serv"><div class="ic">🔌</div><h3>Электромонтаж</h3><p>Разводка, розетки, щитки, освещение.</p><div class="price">от 300 ₽/точка</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="container">
+    <h2 class="sec-title">Мои работы</h2>
+    <div class="works">
+      <div class="work"><div class="ph">🏠</div><div class="info"><h4>Двухкомнатная квартира, 55 м²</h4><p>Капитальный ремонт · 6 недель</p></div></div>
+      <div class="work"><div class="ph">🛏</div><div class="info"><h4>Спальня, 18 м²</h4><p>Косметический ремонт · 2 недели</p></div></div>
+      <div class="work"><div class="ph">🚿</div><div class="info"><h4>Ванная комната</h4><p>Ремонт под ключ · 3 недели</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">Как я работаю</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>Заявка</h4><p>Звоните или оставляете заявку — бесплатно выезжаю на замер.</p></div>
+      <div class="step"><div class="num">02</div><h4>Смета</h4><p>Составляю точную смету и сроки. Фиксируем в договоре.</p></div>
+      <div class="step"><div class="num">03</div><h4>Ремонт</h4><p>Выполняю работы в срок. Ежедневный фотоотчёт.</p></div>
+      <div class="step"><div class="num">04</div><h4>Сдача</h4><p>Принимаете работу. Гарантия 2 года.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="container">
+    <h2 class="sec-title">Бесплатный замер</h2>
+    <div class="sub">Приедет, измерит и рассчитает стоимость — бесплатно</div>
+    <a href="tel:+79000000000" class="phone">+7 (900) 000-00-00</a>
+    <a href="#" class="btn">Оставить заявку</a>
+    <div class="socials">📱 ✈️ 💬</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Сергей Смирнов · Ремонт квартир под ключ</div>
+</footer>
+</body>
+</html>
